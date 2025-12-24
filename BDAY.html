@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Sangele❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffb6d5, #ffd6e8, #fff0f6);
+      overflow-x: hidden;
+      color: #333;
+      position: relative;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(12px);
+      border-radius: 26px;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.15);
+      padding: 1.8rem 1.4rem 2.2rem;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      animation: fadeUp 1s ease forwards;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      color: #e11d48;
+      margin-bottom: 0.8rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    /* PHOTO STORY */
+    .photo-wrapper {
+      margin: 1.2rem 0 0.6rem;
+    }
+
+    .photo-wrapper img {
+      width: 100%;
+      border-radius: 22px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+      transition: opacity 0.4s ease;
+      touch-action: pan-y;
+    }
+
+    .caption {
+      font-size: 0.9rem;
+      color: #555;
+      margin-top: 0.7rem;
+      min-height: 2.2em;
+    }
+
+    .tap-hint {
+      font-size: 0.75rem;
+      opacity: 0.6;
+      margin-top: 0.4rem;
+    }
+
+    button {
+      background: linear-gradient(135deg, #ec4899, #e11d48);
+      border: none;
+      color: white;
+      padding: 0.9rem 2.2rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      margin-top: 1.3rem;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(225,29,72,0.4);
+    }
+
+    .hidden { display: none; }
+
+    /* COUNTDOWN */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 0.7rem;
+      margin: 1.3rem 0 1rem;
+      flex-wrap: wrap;
+    }
+
+    .time-box {
+      background: rgba(255,255,255,0.85);
+      border-radius: 16px;
+      padding: 0.7rem 0.9rem;
+      min-width: 68px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #e11d48;
+    }
+
+    .time-box label {
+      font-size: 0.7rem;
+      opacity: 0.7;
+    }
+
+    /* floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -40px;
+      font-size: 16px;
+      animation: floatUp linear infinite;
+      opacity: 0.6;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* confetti */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: #ff4ec3;
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: 1000;
+      transform: rotate(45deg);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120vh); }
+    }
+
+    @media (min-width: 768px) {
+      .card { max-width: 460px; padding: 2.2rem; }
+      h1 { font-size: 2.7rem; }
+      p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<section class="page" id="landing">
+  <div class="card">
+    <h1>Happy Birthday Sangele❤️</h1>
+
+    <div class="photo-wrapper">
+      <img id="storyPhoto" src="memory1.jpg" alt="Memory">
+      <div id="storyCaption" class="caption">1997 оны 12 дугаар сарын 25-нд ийм хөөрхөн зүйл дэлхий ертөнцөд гэрэл гэгээ нэмэхээр бас миний хайртай хүн болохоор мэндэлжээ. Бараг л өөрөөс нь илүү догдолж хүлээсэн өдөр минь ингэж нэг ирэх гэж.</div>
+      <div class="tap-hint">Tap эсвэл Swipe хийгээд үзээрэй →</div>
+    </div>
+
+    <button onclick="goCountdown()">Төрсөөдрийн сүүлийн бэлгээ хэзээ авах юм бэ гэж үү?</button>
+  </div>
+</section>
+
+<!-- COUNTDOWN PAGE -->
+<section class="page hidden" id="countdownPage">
+  <div class="card">
+    <h1>Чамаас ч илүү догдлон хүлээсэн төрсөн өдрийн date болоход:</h1>
+
+    <div class="countdown">
+      <div class="time-box"><span id="d">0</span><label>Өдөр</label></div>
+      <div class="time-box"><span id="h">0</span><label>Цаг</label></div>
+      <div class="time-box"><span id="m">0</span><label>Минут</label></div>
+      <div class="time-box"><span id="s">0</span><label>Секунд</label></div>
+    </div>
+    <br>
+    <p>📍 LIME HAUS Function Bar </p>
+  </div>
+</section>
+
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+  function goCountdown() {
+    document.getElementById('landing').classList.add('hidden');
+    document.getElementById('countdownPage').classList.remove('hidden');
+    document.getElementById('music').play();
+  }
+
+  /* PHOTO STORY SEQUENCE WITH TAP & SWIPE */
+  const story = [
+    { src: 'memory1.jpg', caption: '1997 оны 12 дугаар сарын 25-нд ийм хөөрхөн зүйл дэлхий ертөнцөд гэрэл гэгээ нэмэхээр бас миний хайртай хүн болохоор мэндэлжээ. Бараг л өөрөөс нь илүү догдолж хүлээсэн өдөр минь ингэж нэг ирэх гэж.' },
+    { src: 'memory2.jpg', caption: 'Гэнэт гэнэт надаас асуудаг ч хариултыг нь тэр бүр авч чаддаггүй асуултын хариултыг би өөрөө ч сайн тайлбарлаж мэддэггүй хэдий ч өнөөдөр чадах чинээгээрээ хэлж өгөхийг хүслээ. Тэр бол “чи яагаад надад хайртай юм?” гэдэг асуулт.' },
+    { src: 'memory3.jpg', caption: 'Хамгийн түрүүнд чиний гоё сайхныг дурдаад илүүц биз кк. Гэхдээ үнэхээр амттай хоол хийдэгт чинь би ямар их дуртай, бүр хайртайг мэдэх үү? Хоол хийх амархан биш. Хоол хийж чаддаг хүн ер нь бусад бүх зүйлийг хийж чадна гэдэгт би итгэдэг. Чамаас шалтгаалан энэ бодол минь бүр их нэмэгдсэн шүү.' },
+    { src: 'memory4.jpg', caption: 'Анх танилцаад л “хөөх” гэж бодсон хэд хэдэн зүйл байдаг. Тэрний нэг бол чиний шударга зан чанар. “Хэн нэгэн намайг юу гэж бодох бол” эсвэл “энэ хүнд таалагдах юмсан” гэж биш чи зүгээр л бодогдсон зүйлээ зоригтой хэлж чаддаг тийм хүн. Надад тийм зан чанар огт байдаггүй. Надад ч гэлтгүй энэ хорвоод ховор зан чанар, зориг байх. Хүн ер нь өөртөө байхгүй зүйлийг олж хараад дуралдаг гэсэн. That’s why…' },
+    { src: 'memory5.jpg', caption: 'Энэ хүүхдийн энэ бүхий л зүйлд эвлэгхэн байгааг уу? Яриад ч илүү биз. Бүх тоглоомонд хожно, бүгдийг нь чадна, сурчихна. Күй, би тэгээд юун дээр хожиж гоё мэдрэмж авах юм бэ? гэж ундууцмаар байгаа ч өөр бусдын дэргэд байхад бид л хамтдаа хожлын мэдрэмж авдагдаа. Тэгэхээр чи миний хажууд дандаа хожоод л, чадаад л явж бай за юу!' },
+    { src: 'memory6.jpg', caption: 'Манай найз охин надад өөрийгөө “би өнгөрсөнтэйгөө зууралдаад явдаг хүн биш” гэж хэлсэн байдаг юм. Надад хэлсэн цөөн хэдэн худлынх нь нэг кк. Учир нь чи бол миний мэдэх хамгийн “nostalgic” хүн билээ. Энэ дашрамд хэлэхэд хөгшрөхөөс айдаг ч “хөгшрөх жам ёсных” гэж хэлдэг чи минь цаг хугацааны урсгалыг өөр дээрээ хүлээн зөвшөөрч, одоо цагт байгаа өөртөө зөөлөн хандаж байгаарай гэж хүсэх байна.' },
+    { src: 'memory7.jpg', caption: 'Ажлаа хийж байгаа Сараа нэг өөр хүн гэж... Ямар hot, segsi гэгээч. Учир нь үнэхээр professional, үнэхээр лаг, үнэхээр гоё. Өөр юу ч гэмээр юм. Одоо хийж байгаа ажил гэх зүйлийн тодорхой хэсгийг би махаараа үзэн яддаг ч чиний эзэмшсэн мэргэжил, ажилдаа чин сэтгэлээсээ хандаж байгаа хандлага, хүүхдүүдийн хайртай Сараа багшаар би үнэхээр бахархаж бас хайрладаг юм шүү. Зөв газраа, зөв хүн, зөвөөр үнэлэгдэх тэр цаг удахгүй ээ.' },
+    { src: 'memory8.jpg', caption: 'Миний хайртай хүн... Миний анхны, анхны гэх олон нандин мэдрэмжийн эзэн. Миний дуртай, хайртай дурсамжуудын нэг хэсэг болсон чамдаа баярлалаа. Энэ гайхалтай цаг хугацааг бүтээж өгч байгаа чамдаа хайртай.' },
+    { src: 'memory9.jpg', caption: 'Өөрийн гэсэн бүхнээ зөвхөн өөрийн гараар бүтээж байгаа чамаар би бахархахгүй байхын аргагүй. Туулсан зүйлсийг нь сонсоод өөр хүн байсан бол лав ийм хэмжээнд үргэлжлүүлэн хичээсээр байж чадахгүй байсан байхдаа гэж боддог. Амьдралд олон зүйл болдог ч ухарч бууж өгдөггүй. Хүсэж байгаа бүхнээ авч чадах болно оо. Тэр бүх цаг үед чинь би хажууд нь хамт байх болно.' },
+    { src: 'memory10.jpg', caption: 'Хэн ч чамайг минь тийм зөөлөн, тийм их хайр мэдрүүлдэг, тийм ухаантай бас тийм эрх гэдгийг хайрлаагүй л бол мэдэхгүй гэдэг нь харамсалтай. Чи бол ховор хүн юм шүү. Би чамдаа хайртай. Төрсөн өдрийн баярын мэнд хүргэе хайраа ❤ ' }
+  ];
+
+  let current = 0;
+  const imgEl = document.getElementById('storyPhoto');
+  const capEl = document.getElementById('storyCaption');
+
+  function showNext() {
+    current = (current + 1) % story.length;
+    imgEl.style.opacity = 0;
+    setTimeout(() => {
+      imgEl.src = story[current].src;
+      capEl.textContent = story[current].caption;
+      imgEl.style.opacity = 1;
+    }, 200);
+  }
+
+  imgEl.addEventListener('click', showNext);
+
+  // Swipe detection
+  let startX = 0;
+  imgEl.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+  imgEl.addEventListener('touchend', e => {
+    let endX = e.changedTouches[0].clientX;
+    if (Math.abs(endX - startX) > 50) showNext();
+  });
+
+  /* COUNTDOWN */
+  const targetDate = new Date('2025-12-25T14:00:00').getTime();
+  const dEl = document.getElementById('d');
+  const hEl = document.getElementById('h');
+  const mEl = document.getElementById('m');
+  const sEl = document.getElementById('s');
+
+  function tick() {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+      document.querySelector('.countdown').innerHTML = "<strong>🎉 Happy Birthday! 🎉</strong>";
+      createConfetti();
+      return;
+    }
+
+    dEl.textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+    hEl.textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    mEl.textContent = Math.floor((diff / (1000 * 60)) % 60);
+    sEl.textContent = Math.floor((diff / 1000) % 60);
+  }
+
+  setInterval(tick, 1000);
+  tick();
+
+  /* FLOATING HEARTS */
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '💗';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = 7 + Math.random() * 6 + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 13000);
+  }, 800);
+
+  /* CONFETTI */
+  function createConfetti() {
+    for (let i = 0; i < 100; i++) {
+      const conf = document.createElement('div');
+      conf.className = 'confetti-piece';
+      conf.style.left = Math.random() * window.innerWidth + 'px';
+      conf.style.backgroundColor = ['#ff4ec3','#fffd7f','#7cfaff','#ff7f7f'][Math.floor(Math.random()*4)];
+      document.body.appendChild(conf);
+      fallConfetti(conf);
+    }
+  }
+
+  function fallConfetti(conf) {
+    let top = 0;
+    const id = setInterval(() => {
+      top += Math.random() * 5 + 2;
+      conf.style.top = top + 'px';
+      if (top > window.innerHeight) {
+        conf.remove();
+        clearInterval(id);
+      }
+    }, 16);
+  }
+</script>
+
+</body>
+</html>
